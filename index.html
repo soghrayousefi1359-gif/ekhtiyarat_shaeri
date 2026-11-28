@@ -1,1 +1,91 @@
-
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عملیات نجات موسیقی شعر | اختیارات شاعری</title>
+<style>
+:root{--ink:#18243a;--muted:#64748b;--blue:#3157a4;--gold:#f2b84b;--paper:#f5f7fb;--white:#fff;--green:#16845b;--red:#b83b48}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eaf0ff,#fff8e8);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.9}
+header{padding:28px 18px;text-align:center;background:linear-gradient(120deg,#182d59,#3157a4);color:white}
+header h1{font-size:clamp(25px,5vw,42px);margin:0 0 6px}header p{margin:0;color:#e5ecff}
+main{max-width:980px;margin:22px auto;padding:0 14px}.panel{background:white;border:1px solid #e4e9f2;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #24365b12}
+h2{font-size:22px;margin:0 0 12px;color:#24427e}h3{margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button,select,input{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:var(--blue);color:white;cursor:pointer;font-weight:bold}button.secondary{background:#e9eef9;color:#24427e}button.gold{background:var(--gold);color:#35270b}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{border:1px solid #ccd5e4;border-radius:10px;padding:10px;background:#fff;max-width:100%}.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.team{background:#f5f7fc;padding:10px;border-radius:12px;text-align:center}.team strong{display:block}.score{font-size:23px;color:var(--green);font-weight:bold}
+.station{border:1px solid #dfe6f3;border-radius:14px;padding:14px;background:#fbfcff}.station p{margin:6px 0}.tag{display:inline-block;background:#fff0c9;color:#76520c;border-radius:20px;padding:2px 10px;font-size:13px}
+.question{font-size:19px;font-weight:bold;margin:12px 0}.answers{display:grid;gap:9px}.answers button{text-align:right;background:#edf1fa;color:#1d3158;border:1px solid #d8e0f0}.answers button.correct{background:#dff5e9;border-color:#8bc9a8;color:#145b3c}.answers button.wrong{background:#fde8e8;border-color:#e4a4a4;color:#8b2630}
+#feedback{font-weight:bold;min-height:32px;margin-top:10px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.timer{font-size:25px;font-weight:bold;color:#a35b08;font-variant-numeric:tabular-nums}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+.small{font-size:13px;color:var(--muted)}.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>🎼 عملیات نجات موسیقی شعر</h1>
+<p>بازی تعاملی درس «اختیارات شاعری (۱) ـ زبانی» | علوم و فنون ادبی دوازدهم</p>
+</header>
+<main>
+<section class="panel">
+<h2>🎯 مأموریت شما</h2>
+<p>وزن شعر دچار ناهماهنگی شده است! با شناخت اختیارهای زبانی، موسیقی شعر را نجات دهید. در این بازی با چهار ایستگاه دانایی روبه‌رو می‌شوید.</p>
+<div class="grid">
+<div class="station"><span class="tag">ایستگاه ۱</span><h3>کارآگاهان همزه</h3><p>شناخت حذف همزه در پیوستگی گفتار شاعرانه</p></div>
+<div class="station"><span class="tag">ایستگاه ۲</span><h3>مهندسان مصوت</h3><p>بررسی تغییر کمیت مصوت‌ها</p></div>
+<div class="station"><span class="tag">ایستگاه ۳</span><h3>کوتاه‌سازان</h3><p>تشخیص کوتاه تلفظ شدن مصوت بلند</p></div>
+<div class="station"><span class="tag">ایستگاه ۴</span><h3>داوران عروض</h3><p>جمع‌بندی و تشخیص کاربرد اختیار زبانی</p></div>
+</div>
+</section>
+<section class="panel">
+<h2>👥 تشکیل گروه‌ها</h2>
+<p class="small">نام گروه‌ها را وارد کنید؛ اگر مستقل بازی می‌کنید، فقط نام یک گروه را بنویسید.</p>
+<div class="teams" id="teams"></div>
+<div class="row" style="margin-top:12px"><button class="secondary" id="start">شروع مسابقه</button><button class="secondary" id="reset">شروع دوباره</button><span class="small">امتیاز هر پاسخ درست: ۱۰</span></div>
+</section>
+<section class="panel hide" id="game">
+<div class="row" style="justify-content:space-between">
+<h2 id="stationTitle">ایستگاه</h2><div class="timer" id="timer">۰۱:۰۰</div>
+</div>
+<div class="row"><label>گروه پاسخ‌دهنده:
+<select id="activeTeam"></select></label><span class="tag" id="progress">پرسش ۱</span></div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="row"><button id="next" disabled>پرسش بعدی</button><button class="secondary" id="pause">توقف زمان</button></div>
+</section>
+<section class="panel">
+<h2>🏆 جدول امتیازها</h2><div class="teams" id="scoreboard"></div>
+</section>
+<section class="panel hide" id="finish">
+<h2>🎉 پایان عملیات</h2><p id="finalText"></p><button onclick="window.print()">چاپ گزارش</button>
+</section>
+</main>
+<footer>تهیه‌کننده: صغری یوسفی | دبیر ادبیات فارسی ـ مسجدسلیمان</footer>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const qs=[
+{station:'کارآگاهان همزه',q:'در مبحث اختیارات زبانی، حذف همزه به چه معناست؟',a:['حذف یا نادیده گرفتن همزه در پیوستگی تلفظ برای رعایت وزن','حذف یک هجای کامل از پایان مصراع','تبدیل مصوت کوتاه به بلند','تغییر جای تکیه در واژه'],c:0,why:'حذف همزه یکی از اختیارهای زبانی است و به شیوه پیوسته تلفظ کردن واژه‌ها مربوط می‌شود.'},
+{station:'کارآگاهان همزه',q:'کدام نمونه در درس برای پیوستگی تلفظ آمده است؟',a:['در این / درین','کتاب / دفتر','گل / بلبل','ماه / راه'],c:0,why:'نمونه «در این / درین» در توضیح پیوستگی تلفظ و حذف همزه مطرح می‌شود.'},
+{station:'مهندسان مصوت',q:'اختیارهای زبانی در درس به چند عنوان اصلی تقسیم شده‌اند؟',a:['دو عنوان: حذف همزه و تغییر کمیت مصوت‌ها','سه عنوان: حذف، اضافه و جابه‌جایی','چهار عنوان: زبانی، بیانی، معنایی و وزنی','یک عنوان: تغییر تکیه'],c:0,why:'دو عنوان اصلی عبارت‌اند از حذف همزه و تغییر کمیت مصوت‌ها.'},
+{station:'مهندسان مصوت',q:'«تغییر کمیت مصوت‌ها» به چه معناست؟',a:['بلند یا کوتاه تلفظ کردن مصوت، برخلاف حالت معمول آن','حذف کامل واژه از شعر','تغییر معنای واژه','جابجایی قافیه'],c:0,why:'در این اختیار، شاعر در تلفظ، کمیت مصوت را تغییر می‌دهد.'},
+{station:'کوتاه‌سازان',q:'کدام دو حالت در تغییر کمیت مصوت‌ها بررسی می‌شود؟',a:['بلند تلفظ کردن مصوت کوتاه و کوتاه تلفظ کردن مصوت بلند','حذف فعل و فاعل','تغییر قافیه و ردیف','تبدیل صامت به مصوت'],c:0,why:'درس هر دو حالت را مطرح می‌کند: بلندخوانی مصوت کوتاه و کوتاه‌خوانی مصوت بلند.'},
+{station:'کوتاه‌سازان',q:'در نمونه‌های درس، صورت «درین» در برابر «در این» چه نکته‌ای را نشان می‌دهد؟',a:['پیوستگی تلفظ و حذف همزه','کوتاه شدن مصوت بلند پایانی','تبدیل هجای کوتاه به بلند','تغییر قافیه'],c:0,why:'این نمونه مربوط به حذف همزه در پیوستگی تلفظ است.'},
+{station:'داوران عروض',q:'هدف شاعر از به‌کارگیری اختیارهای زبانی چیست؟',a:['رهایی از ناهماهنگی وزن با شیوه بیان و تلفظ','تغییر موضوع شعر','افزایش تعداد بیت‌ها','حذف قافیه'],c:0,why:'اختیارهای زبانی به شاعر کمک می‌کنند با شیوه بیان و تلفظ، ناهماهنگی وزن را برطرف کند.'},
+{station:'داوران عروض',q:'کدام گزینه تعریف دقیق‌تری از اختیار زبانی ارائه می‌کند؟',a:['بهره‌گیری از ویژگی‌های تلفظ و بیان برای هماهنگی با وزن','تغییر عمدی معنی واژه‌ها','تکرار یک مصراع','جابه‌جایی ارکان قافیه'],c:0,why:'اختیار زبانی به شیوه تلفظ و بیان مربوط است، نه تغییر معنای واژه.'}
+];
+let names=['گروه ۱','گروه ۲','گروه ۳','گروه ۴','گروه ۵','گروه ۶'],scores=[0,0,0,0,0,0],idx=0,seconds=60,interval=null,paused=false,answered=false;
+const teams=document.getElementById('teams'),active=document.getElementById('activeTeam');
+function setup(){teams.innerHTML='';names.forEach((n,i)=>{teams.innerHTML+=`<div class="team"><input aria-label="نام گروه ${i+1}" value="${n}" data-i="${i}" style="width:100%"><strong class="score" id="s${i}">۰</strong></div>`});active.innerHTML=names.map((n,i)=>`<option value="${i}">${n}</option>`).join('');drawScores()}
+function drawScores(){document.getElementById('scoreboard').innerHTML=names.map((n,i)=>`<div class="team"><strong>${n}</strong><span class="score">${fa(scores[i])}</span> امتیاز</div>`).join('')}
+function showQ(){if(idx>=qs.length){finish();return}let q=qs[idx];document.getElementById('stationTitle').textContent='🎼 '+q.station;document.getElementById('progress').textContent=`پرسش ${fa(idx+1)} از ${fa(qs.length)}`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('next').disabled=true;answered=false;document.getElementById('answers').innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(i,b);document.getElementById('answers').appendChild(b)});resetTimer()}
+function answer(i,btn){if(answered)return;answered=true;let q=qs[idx],buttons=[...document.querySelectorAll('#answers button')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});let f=document.getElementById('feedback');if(i===q.c){let t=+active.value;scores[t]+=10;f.textContent='آفرین! پاسخ درست است. ۱۰ امتیاز برای گروه ثبت شد. '+q.why;f.style.color='var(--green)'}else{btn.classList.add('wrong');f.textContent='این پاسخ درست نیست. پاسخ صحیح مشخص شده است. '+q.why;f.style.color='var(--red)'}drawScores();document.getElementById('next').disabled=false;clearInterval(interval)}
+function resetTimer(){clearInterval(interval);seconds=60;paused=false;document.getElementById('pause').textContent='توقف زمان';tick();interval=setInterval(()=>{if(!paused&&seconds>0){seconds--;tick()}if(seconds===0){clearInterval(interval);if(!answered){document.getElementById('feedback').textContent='زمان به پایان رسید؛ پاسخ صحیح را بررسی کنید.';document.getElementById('feedback').style.color='var(--red)';let q=qs[idx];[...document.querySelectorAll('#answers button')].forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});answered=true;document.getElementById('next').disabled=false}}},1000)}
+function tick(){document.getElementById('timer').textContent=`${fa(Math.floor(seconds/60)).padStart(2,'۰')}:${fa(seconds%60).padStart(2,'۰')}`}
+function finish(){clearInterval(interval);document.getElementById('game').classList.add('hide');document.getElementById('finish').classList.remove('hide');let best=Math.max(...scores),w=names.filter((n,i)=>scores[i]===best);document.getElementById('finalText').textContent='بازی به پایان رسید. گروه برتر: '+w.join(' و ')+' با '+fa(best)+' امتیاز. جدول امتیازها را می‌توانید چاپ کنید.'}
+document.getElementById('start').onclick=()=>{document.querySelectorAll('#teams input').forEach(x=>names[+x.dataset.i]=x.value.trim()||`گروه ${+x.dataset.i+1}`);active.innerHTML=names.map((n,i)=>`<option value="${i}">${n}</option>`).join('');document.getElementById('game').classList.remove('hide');document.getElementById('finish').classList.add('hide');idx=0;showQ()};
+document.getElementById('next').onclick=()=>{idx++;showQ()};
+document.getElementById('pause').onclick=()=>{paused=!paused;document.getElementById('pause').textContent=paused?'ادامه زمان':'توقف زمان'};
+document.getElementById('reset').onclick=()=>{clearInterval(interval);scores=[0,0,0,0,0,0];idx=0;document.getElementById('game').classList.add('hide');document.getElementById('finish').classList.add('hide');setup()};
+setup();
+</script>
+</body></html>
